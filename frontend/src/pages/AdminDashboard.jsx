@@ -189,7 +189,7 @@ function AdminDashboard({ user, logout }) {
               <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
                 <ShoppingBag className="w-6 h-6 text-white" />
               </div>
-              <span className="text-2xl font-bold text-amber-900">KueKering.id</span>
+              <span className="text-2xl font-bold text-amber-900">Dapur Sahda</span>
               <span className="px-3 py-1 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-semibold rounded-full">
                 Admin
               </span>

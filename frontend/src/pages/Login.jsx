@@ -84,7 +84,7 @@ function Login({ onLogin }) {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl mb-4">
             <ShoppingBag className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-4xl font-bold text-amber-900 mb-2">KueKering.id</h1>
+          <h1 className="text-4xl font-bold text-amber-900 mb-2">Dapur Sahda</h1>
           <p className="text-amber-700">
             {isRegisterMode ? 'Buat akun baru' : 'Masuk ke akun Anda'}
           </p>

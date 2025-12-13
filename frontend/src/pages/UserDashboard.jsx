@@ -110,7 +110,7 @@ function UserDashboard({ user, cart, addToCart, updateCartQuantity, removeFromCa
               <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
                 <ShoppingBag className="w-6 h-6 text-white" />
               </div>
-              <span className="text-2xl font-bold text-amber-900">KueKering.id</span>
+              <span className="text-2xl font-bold text-amber-900">Dapur Sahda</span>
             </div>
             <div className="flex items-center space-x-6">
               <Link to="/" className="text-amber-800 hover:text-amber-600 font-medium flex items-center gap-2">
