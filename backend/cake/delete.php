@@ -4,9 +4,8 @@ include "../config/db.php";
 include "../config/auth.php";
 require_admin();
 
-$input = json_decode(file_get_contents("php://input"), true);
-
-$id = $input["id"] ?? null;
+// Ambil data dari multipart/form-data (FormData)
+$id = $_POST["id"] ?? null;
 
 if (!$id) {
     echo json_encode([
