@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Home, LogOut, Plus, Edit2, Trash2, Save, X, Package, Receipt, Upload } from 'lucide-react';
+import { ShoppingBag, Home, LogOut, Plus, Edit2, Trash2, Save, X, Package, Receipt, Upload, Download } from 'lucide-react';
 import { cakeAPI, orderAPI } from '../api';
 
 function AdminDashboard({ user, logout }) {
@@ -166,6 +166,67 @@ function AdminDashboard({ user, logout }) {
     } catch (error) {
       console.error('Error deleting product:', error);
       alert('Terjadi kesalahan saat menghapus produk');
+    }
+  };
+
+  const handleDownloadProductImage = async (product) => {
+    try {
+      // Create canvas
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      
+      // Load image
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      
+      img.onload = () => {
+        // Set canvas size to image size
+        canvas.width = img.width;
+        canvas.height = img.height;
+        
+        // Draw image
+        ctx.drawImage(img, 0, 0);
+        
+        // Add gradient overlay at bottom for text readability
+        const gradient = ctx.createLinearGradient(0, canvas.height - 150, 0, canvas.height);
+        gradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0.8)');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, canvas.height - 150, canvas.width, 150);
+        
+        // Set text properties
+        ctx.fillStyle = 'white';
+        ctx.textAlign = 'left';
+        
+        // Draw product name
+        ctx.font = 'bold 32px Arial';
+        ctx.fillText(product.name, 30, canvas.height - 80);
+        
+        // Draw price
+        ctx.font = '28px Arial';
+        ctx.fillText(`Rp ${product.price.toLocaleString()}`, 30, canvas.height - 40);
+        
+        // Convert canvas to blob and download
+        canvas.toBlob((blob) => {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `${product.name.replace(/\s+/g, '-').toLowerCase()}.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }, 'image/png');
+      };
+      
+      img.onerror = () => {
+        alert('Gagal memuat gambar produk');
+      };
+      
+      img.src = product.image || 'https://via.placeholder.com/400x300?text=No+Image';
+    } catch (error) {
+      console.error('Error downloading product image:', error);
+      alert('Terjadi kesalahan saat mendownload gambar');
     }
   };
 
@@ -351,20 +412,29 @@ function AdminDashboard({ user, logout }) {
                             Rp {product.price.toLocaleString()}
                           </span>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-col gap-2">
+                          <div className="flex gap-2">
+                            <button
+                              onClick={() => handleEditProduct(product)}
+                              className="flex-1 bg-amber-100 text-amber-800 py-2 rounded-lg font-semibold hover:bg-amber-200 transition flex items-center justify-center gap-2"
+                            >
+                              <Edit2 className="w-4 h-4" />
+                              Edit
+                            </button>
+                            <button
+                              onClick={() => handleDeleteProduct(product.id)}
+                              className="flex-1 bg-red-100 text-red-800 py-2 rounded-lg font-semibold hover:bg-red-200 transition flex items-center justify-center gap-2"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                              Hapus
+                            </button>
+                          </div>
                           <button
-                            onClick={() => handleEditProduct(product)}
-                            className="flex-1 bg-amber-100 text-amber-800 py-2 rounded-lg font-semibold hover:bg-amber-200 transition flex items-center justify-center gap-2"
+                            onClick={() => handleDownloadProductImage(product)}
+                            className="w-full bg-blue-100 text-blue-800 py-2 rounded-lg font-semibold hover:bg-blue-200 transition flex items-center justify-center gap-2"
                           >
-                            <Edit2 className="w-4 h-4" />
-                            Edit
-                          </button>
-                          <button
-                            onClick={() => handleDeleteProduct(product.id)}
-                            className="flex-1 bg-red-100 text-red-800 py-2 rounded-lg font-semibold hover:bg-red-200 transition flex items-center justify-center gap-2"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                            Hapus
+                            <Download className="w-4 h-4" />
+                            Download Gambar
                           </button>
                         </div>
                       </div>

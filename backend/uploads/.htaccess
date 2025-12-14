@@ -1,0 +1,4 @@
+<IfModule mod_headers.c>
+    # Explicitly allow CORS for uploaded images
+    Header set Access-Control-Allow-Origin "*"
+</IfModule>
