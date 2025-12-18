@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 // Configure API base URL - adjust this if your backend runs on a different URL
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = 'http://localhost/uas-kel-3/backend';
+//const API_BASE_URL = 'http://localhost:8000';
+
 
 // Create axios instance with default config
 const api = axios.create({

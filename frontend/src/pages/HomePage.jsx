@@ -83,7 +83,7 @@ function HomePage({ user, cart, logout }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-amber-900 mb-6 leading-tight">
-              Kue Kering Berkualitas
+              Dapur Sahda Berkualitas
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-600">
                 Untuk Setiap Momen
@@ -189,7 +189,7 @@ function HomePage({ user, cart, logout }) {
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-amber-900 mb-4">Tentang Kami</h2>
             <p className="text-lg text-amber-800 max-w-3xl mx-auto leading-relaxed">
-              KueKering.id adalah produsen kue kering terpercaya yang telah melayani ribuan keluarga Indonesia.
+              Dapur Sahda adalah produsen kue kering terpercaya yang telah melayani ribuan keluarga Indonesia.
               Kami berkomitmen menghadirkan kue kering berkualitas dengan cita rasa tradisional yang autentik
               dan kemasan modern yang menarik.
             </p>
@@ -244,7 +244,7 @@ function HomePage({ user, cart, logout }) {
                 <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-500 rounded-lg flex items-center justify-center">
                   <ShoppingBag className="w-6 h-6 text-white" />
                 </div>
-                <span className="text-2xl font-bold">KueKering.id</span>
+                <span className="text-2xl font-bold">Dapur Sahda</span>
               </div>
               <p className="text-amber-200">
                 Menghadirkan kue kering berkualitas untuk setiap momen spesial Anda
@@ -252,7 +252,7 @@ function HomePage({ user, cart, logout }) {
             </div>
             <div>
               <h4 className="text-lg font-bold mb-4">Kontak</h4>
-              <p className="text-amber-200 mb-2">Email: info@kuekering.id</p>
+              <p className="text-amber-200 mb-2">Email: info@dapursahda.id</p>
               <p className="text-amber-200 mb-2">Telepon: (021) 1234-5678</p>
               <p className="text-amber-200">WhatsApp: +62 812-3456-7890</p>
             </div>
@@ -264,7 +264,7 @@ function HomePage({ user, cart, logout }) {
             </div>
           </div>
           <div className="border-t border-amber-800 mt-8 pt-8 text-center text-amber-200">
-            <p>&copy; 2024 KueKering.id. All rights reserved.</p>
+            <p>&copy; 2024 DapurSahda.Id All rights reserved.</p>
           </div>
         </div>
       </footer>

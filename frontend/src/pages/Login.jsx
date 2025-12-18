@@ -207,8 +207,8 @@ function Login({ onLogin }) {
           {!isRegisterMode && (
             <div className="mt-6 p-4 bg-amber-50 rounded-lg">
               <p className="text-sm text-amber-800 font-medium mb-2">Demo Credentials:</p>
-              <p className="text-xs text-amber-700">Admin: admin / admin123</p>
-              <p className="text-xs text-amber-700">User: user1 / user123</p>
+              <p className="text-xs text-amber-700">Admin: superadmin / admin123</p>
+              <p className="text-xs text-amber-700">User: demouser / user123</p>
             </div>
           )}
         </div>
